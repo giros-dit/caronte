@@ -11,3 +11,4 @@ pyvenv.cfg
 *.c
 secrets
 .env
+.python-version

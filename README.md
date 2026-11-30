@@ -71,6 +71,11 @@ Para usar autenticación mediante OIDC, la aplicación espera un fichero `client
 }
 ```
 
+Si el proveedor anuncia únicamente `HS256` para firmar los ID tokens, Caronte
+verifica la firma con el `client_secret`. Este debe tener al menos 32 bytes y
+mantenerse privado. Para los demás algoritmos se utiliza la validación habitual
+de Flask-OIDC.
+
 ---
 Proyecto desarrollado por:
 - @aLVaRoZz01

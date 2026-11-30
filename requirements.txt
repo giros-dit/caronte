@@ -5,6 +5,8 @@ flask_login
 gunicorn
 Cython
 Flask-OIDC
+Authlib>=1.9.10,<2
+joserfc>=1.8.0,<2
 dotenv
 ping3
 wakeonlan

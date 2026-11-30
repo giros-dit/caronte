@@ -1,5 +1,7 @@
 from flask import Flask
 from flask_oidc import OpenIDConnect
+from authlib.integrations.flask_client import OAuth
+from oidc_client import OIDCClient
 
 import os
 import logging
@@ -52,3 +54,14 @@ oidc = None
 
 if app.config['OIDC_ENABLED']:
     oidc = OpenIDConnect(app, prefix=app.config['OIDC_PATH_PREFIX'] if 'OIDC_PATH_PREFIX' in app.config else None)
+    oidc.oauth = OAuth(app)
+    oidc.oauth.register(
+        name='oidc',
+        client_cls=OIDCClient,
+        server_metadata_url=app.config['OIDC_SERVER_METADATA_URL'],
+        client_kwargs={
+            'scope': app.config['OIDC_SCOPES'],
+            'token_endpoint_auth_method': app.config['OIDC_INTROSPECTION_AUTH_METHOD'],
+        },
+        update_token=oidc._update_token,
+    )
