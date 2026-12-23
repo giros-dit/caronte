@@ -26,6 +26,7 @@ La pull request debe integrarse para mantener el Dockerfile actualizado: los
 pushes de etiquetas publican `latest` y la imagen con el nombre de la etiqueta
 usando el digest guardado en el repositorio. Al cambiar el Dockerfile en `main`
 se reconstruyen también `latest` y la última etiqueta Git de la rama.
+Lo mismo ocurre al cambiar `requirements.txt`.
 
 ## Configuración
 Caronte admite las siguientes variables de entorno:
@@ -75,6 +76,11 @@ Si el proveedor anuncia únicamente `HS256` para firmar los ID tokens, Caronte
 verifica la firma con el `client_secret`. Este debe tener al menos 32 bytes y
 mantenerse privado. Para los demás algoritmos se utiliza la validación habitual
 de Flask-OIDC.
+
+Flask-OIDC y Authlib están fijados a versiones compatibles: Authlib 1.10
+modifica una API interna utilizada por Flask-OIDC 2.4.0. Tras actualizar estas
+dependencias, reconstruye la imagen y comprueba el inicio de sesión y la
+renovación de tokens OIDC.
 
 ---
 Proyecto desarrollado por:

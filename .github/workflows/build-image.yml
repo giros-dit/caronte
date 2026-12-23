@@ -7,6 +7,7 @@ on:
       - '*'
     paths:
       - Dockerfile
+      - requirements.txt
   pull_request_target:
     branches:
       - main
